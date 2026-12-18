@@ -1,38 +1,37 @@
-import streamlit as st
 
-#ตั้งค่าเว็บไซต์
+import streamlit as st
+from datetime import date, timedelta
+
+# ตั้งค่าเว็บไซต์
 st.set_page_config(
     page_title="BOOKBORROW",
     page_icon="📚"
 )
 
-#กำหนดรายชื่อหนังสือ
-books = {
+# กำหนดรายชื่อหนังสือ
+books = [
     "การเขียนโปรแกรม Python",
     "พื้นฐานคอมพิวเตอร์",
     "เทคโนโลยีดิจิทัล",
     "การตลาดออนไลน์",
     "การออกแบบเว็บไซต์"
-}
+]
 
-#เก็บข้อมูลการยืมหนังสือ
+# เก็บข้อมูลการยืมหนังสือ
 if "borrow_data" not in st.session_state:
     st.session_state.borrow_data = []
 
-
-#หัวข้อเว็บไซต์
+# หัวข้อเว็บไซต์
 st.title("📚 BookBorrow")
 st.write("โปรแกรมจัดการยืม-คืนหนังสือ")
 
 st.divider()
 
-#แบบฟอร์มยืมหนังสือ
-st.title("📚 BookBorrow")
-st.write("โปรแกรมจัดการยืม-คืนหนังสือ")
-
-st.divider()
+# แบบฟอร์มยืมหนังสือ
+st.subheader("📝 แบบฟอร์มยืมหนังสือ")
 
 name = st.text_input("ชื่อผู้ยืม")
+
 book = st.selectbox(
     "เลือกหนังสือ",
     books
@@ -52,8 +51,10 @@ return_date = st.date_input(
 if st.button("บันทึกการยืมหนังสือ"):
     if name.strip() == "":
         st.error("กรุณากรอกชื่อผู้ยืม")
+
     elif return_date <= borrow_date:
         st.error("กรุณาตรวจสอบวันที่คืนหนังสือ")
+
     else:
         st.session_state.borrow_data.append({
             "name": name,
@@ -80,7 +81,8 @@ if len(st.session_state.borrow_data) > 0:
         st.write("กำหนดคืน:", item["return_date"])
         st.write("สถานะ:", item["status"])
 
-     if item["status"] == "กำลังยืม":,
+        # ปุ่มคืนหนังสือ
+        if item["status"] == "กำลังยืม":
             if st.button("คืนหนังสือ", key=f"return_{i}"):
                 item["status"] = "คืนแล้ว"
                 st.rerun()
@@ -92,4 +94,3 @@ else:
 
 # ท้ายเว็บไซต์
 st.caption("BookBorrow - โปรแกรมจัดการยืม-คืนหนังสือ")
-
